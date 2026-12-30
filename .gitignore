@@ -1,0 +1,19 @@
+# Environment
+.env
+backend/.env
+
+# Go build output
+backend/bin/
+backend/muara-server
+backend/server
+muara-server-windows.exe
+
+# Frontend dependencies & build output
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

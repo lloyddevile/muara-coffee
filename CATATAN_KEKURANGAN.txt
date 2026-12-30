@@ -1,0 +1,94 @@
+CATATAN KEKURANGAN PROYEK — MUARA COFFEE
+Sistem Pemesanan & Pembayaran Mandiri (MVP)
+Tanggal: 28 Desember 2026
+
+File ini berisi hal-hal yang belum ada, belum selesai, atau belum bisa
+diverifikasi pada proyek ini. Baca sebelum go-live.
+
+
+1. BELUM DIVERIFIKASI DI PERANGKAT NYATA
+   - Aplikasi HP Listener (Android) asli belum dihubungkan. Webhook hanya
+     diuji dengan request simulasi (curl/Playwright).
+   - Payload QRIS merchant asli Muara Coffee belum dipakai. QRIS dinamis
+     dibuat dari qris_static_payload demo di tabel settings. Ganti dengan
+     payload statis dari merchant asli sebelum dipakai pelanggan.
+   - Suara notifikasi "ding" dan tombol "Mulai Shift" belum diuji di HP
+     fisik (iOS/Android). Diuji hanya di browser desktop.
+   - Install PWA (Add to Home Screen) dan tampilan full-screen belum diuji
+     di HP fisik.
+   - Cetak QR meja ke printer belum diuji. QR diunduh sebagai file PNG.
+   - Auto-expire 10 menit belum ditunggu penuh. Hanya diuji dengan
+     memundurkan expires_at lebih cepat.
+
+
+2. BATASAN FUNGSI (MEMANG DI LUAR LINGKUP MVP)
+   - Tidak ada login/registrasi pelanggan, poin loyalitas, atau voucher.
+   - Tidak ada payment gateway (Midtrans/Xendit). Hanya QRIS mandiri.
+   - Tidak ada refund otomatis. Selisih harga revisi (nombok) diselesaikan
+     manual di kasir dan tidak tercatat sebagai transaksi terpisah.
+   - Tidak ada manajemen stok bahan baku (gramasi kopi, susu, gula).
+   - Tidak ada cetak struk thermal otomatis.
+   - Stok menu hanya berupa toggle Tersedia/Habis manual. Tidak berkurang
+     otomatis saat ada pesanan.
+
+
+3. KEAMANAN & KONFIGURASI YANG HARUS DIGANTI SEBELUM PRODUKSI
+   - Password akun demo masih default: admin/admin123, kasir/kasir123,
+     barista/barista123. Segera ganti.
+   - JWT_SECRET masih memakai nilai default di kode. Set nilai acak panjang
+     di environment produksi.
+   - QRIS_LISTENER_SECRET masih "muara-listener-secret". Ganti dengan
+     secret acak dan samakan di HP Listener.
+   - Belum ada rate limit pada endpoint login dan webhook.
+   - Belum ada HTTPS di level aplikasi. Wajib pakai reverse proxy/HTTPS.
+   - Belum ada rotasi/expiry token JWT. Token hanya disimpan di
+     localStorage browser staf.
+   - CORS masih longgar untuk pengembangan. Atur domain produksi.
+   - Belum ada proteksi CSRF (saat ini API memakai header Bearer, bukan
+     cookie, jadi risiko lebih kecil).
+
+
+4. OPERASIONAL YANG BELUM ADA
+   - Belum ada halaman manajemen staf (tambah/ubah/nonaktifkan user).
+     Akun staf hanya lewat seed database.
+   - Belum ada halaman pengaturan di admin untuk qris_static_payload dan
+     nama merchant. Setting masih diubah langsung di tabel settings.
+   - Belum ada backup database otomatis dan panduan restore.
+   - Belum ada logging terstruktur (hanya log request GIN) dan monitoring.
+   - Belum ada laporan per rentang tanggal atau ekspor CSV/Excel. Laporan
+     harian hanya tampil di layar.
+   - Belum ada fitur tutup kas (closing shift) atau rekonsiliasi kas.
+   - Belum ada penanganan pesanan yang sudah COMPLETED tetapi ingin
+     dibatalkan/dikembalikan.
+   - Belum ada notifikasi bila webhook QRIS gagal atau salah nominal;
+     kegagalan hanya tercatat di log server.
+   - Belum ada batas percobaan atau alarm bila banyak pesanan EXPIRED.
+
+
+5. PENGUJIAN & KUALITAS
+   - Belum ada unit test atau integration test otomatis (Go maupun
+     frontend). Pengujian sejauh ini manual lewat API dan Playwright.
+   - Belum ada CI/CD (build, lint, test otomatis).
+   - Belum ada panduan UAT resmi dan checklist go-live untuk tim Muara
+     Coffee.
+   - Pengujian beban saat jam ramai (banyak pesanan dan koneksi SSE
+     bersamaan) belum dilakukan.
+   - Pengujian di Safari iOS dan browser HP lain belum dilakukan.
+
+6. CATATAN TEKNIS LAIN
+   - Status "nombok" (selisih harga revisi) hanya berupa peringatan di
+     modal revisi kasir. Tidak disimpan di database.
+   - Pesanan yang sudah diteruskan ke barista tidak bisa direvisi atau
+     dibatalkan (sesuai aturan bisnis) dan mengembalikan 409.
+   - File .env tidak disertakan dalam zip ini. Salin backend/.env.example
+     menjadi backend/.env lalu isi nilainya.
+   - Folder node_modules dan hasil build (frontend/dist) tidak disertakan.
+     Jalankan "npm install" lalu "npm run build" di folder frontend.
+   - Database seed berisi data contoh (menu, meja, dan beberapa pesanan
+     uji). Bersihkan sebelum produksi.
+
+
+Ringkasan status: seluruh kebutuhan MVP di PRD sudah dibuat dan berjalan
+di lingkungan uji. Yang tersisa terutama verifikasi di HP asli,
+konfigurasi produksi (secret, QRIS merchant asli), dan fitur operasional
+tambahan di luar MVP.

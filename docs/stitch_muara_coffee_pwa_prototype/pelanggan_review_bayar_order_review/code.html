@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pelanggan — Review &amp; Bayar | Muara Coffee</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-primary': '#0B2E1F',
+        'bg-surface': '#123D2B',
+        'bg-elevated': '#1A4D38',
+        'primary': '#8CD17D',
+        'on-primary': '#0B2E1F',
+        'primary-hover': '#76BC67',
+        'deep-forest': '#064E31',
+        'on-deep-forest': '#F5F2EB',
+        'accent-yellow': '#FCD15A',
+        'on-accent-yellow': '#0B2E1F',
+        'accent-yellow-dark': '#E5B940',
+        'cream-highlight': '#F0ECE1',
+        'wood-accent': '#C48F5E',
+        'pastel-pink': '#F6C8CA',
+        'on-pastel-pink': '#121714',
+        'pastel-matcha': '#D4F0B9',
+        'on-pastel-matcha': '#121714',
+        'pastel-cream': '#FCE6B1',
+        'on-pastel-cream': '#121714',
+        'pastel-sky': '#CBE4DE',
+        'on-pastel-sky': '#121714',
+        'success': '#8CD17D',
+        'on-success': '#0B2E1F',
+        'warning': '#FCD15A',
+        'on-warning': '#0B2E1F',
+        'error': '#F59E9E',
+        'on-error': '#121714',
+        'error-badge': '#C94444',
+        'on-error-badge': '#FFFFFF',
+        'text-primary': '#F5F2EB',
+        'text-secondary': '#C4D6CC',
+        'text-muted': '#9BB5A8',
+        'text-on-light': '#121714',
+        'border-subtle': '#225E45',
+        'border-focus': '#8CD17D',
+        'qr-surface': '#FFFFFF',
+        'on-qr-surface': '#121714',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'button': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '1.2', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'heading-1': ['24px', { lineHeight: '1.25', fontWeight: '700' }],
+        'heading-2': ['20px', { lineHeight: '1.35', fontWeight: '600' }],
+        'heading-3': ['16px', { lineHeight: '1.4', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.55', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '1.45', letterSpacing: '0.2px', fontWeight: '500' }],
+        'button': ['14px', { lineHeight: '1', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '1.2', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '1.3', fontWeight: '700' }],
+        'mono-sm': ['14px', { lineHeight: '1.3', fontWeight: '600' }],
+        'mono-xs': ['12px', { lineHeight: '1.3', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-bg-primary text-text-primary font-body antialiased">
+  <div class="max-w-[430px] mx-auto min-h-[884px] flex flex-col bg-bg-primary pb-[108px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Back Header -->
+    <header class="bg-qr-surface text-on-qr-surface border-b border-on-qr-surface/10 px-base pt-base pb-md mb-base flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali ke menu" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-on-qr-surface/5 text-on-qr-surface border border-on-qr-surface/15 hover:bg-on-qr-surface/10 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-heading text-heading-2 text-deep-forest" data-design-text-token="heading-2">Review Pesanan</h1>
+      </div>
+      <span data-component-id="badge-table" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-md py-sm rounded-full bg-accent-yellow text-on-accent-yellow font-caption text-caption font-bold">
+        <span data-design-text-token="caption">Meja 05</span>
+      </span>
+    </header>
+
+    <main class="px-base flex flex-col gap-base">
+      <!-- Required Nama Pemesan -->
+      <section aria-label="Identitas pemesan">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span class="font-body text-body font-semibold text-text-primary" data-design-text-token="body">Nama Pemesan <span class="text-error">*</span></span>
+          <input id="customer-name" type="text" value="Budi" placeholder="Contoh: Budi" required class="w-full min-h-[48px] px-base py-md rounded-md bg-qr-surface text-on-qr-surface placeholder:text-on-qr-surface/50 border border-on-qr-surface/15 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none font-body text-body-lg">
+          <span id="name-error" class="font-caption text-caption text-error hidden" data-design-text-token="caption">Mohon isi nama pemesan terlebih dahulu.</span>
+        </label>
+      </section>
+
+      <!-- Itemized Order Summary -->
+      <section aria-label="Ringkasan pesanan" class="rounded-lg bg-qr-surface text-on-qr-surface border border-on-qr-surface/10 p-base flex flex-col gap-md">
+        <h2 class="font-heading text-heading-3 text-deep-forest" data-design-text-token="heading-3">Rincian Pesanan</h2>
+
+        <!-- Item 1 -->
+        <div class="flex items-start justify-between gap-md pb-md border-b border-on-qr-surface/10">
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-body font-semibold text-on-qr-surface" data-design-text-token="body">Oat Cappuccino</p>
+            <p class="font-caption text-caption text-deep-forest font-semibold mt-xs" data-design-text-token="caption">Catatan: Less Ice, Extra Shot</p>
+            <p class="font-mono text-mono-sm text-on-qr-surface font-bold tabular-nums mt-xs" data-design-text-token="mono-sm">Rp 22.000</p>
+          </div>
+          <div class="flex items-center gap-xs shrink-0">
+            <button type="button" aria-label="Kurangi Oat Cappuccino" class="qty-btn w-[44px] h-[44px] rounded-full bg-on-qr-surface/5 text-on-qr-surface border border-on-qr-surface/15 inline-flex items-center justify-center" data-delta="-1" data-price="22000" data-target="qty-1">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="qty-1" class="w-8 text-center font-mono text-mono-md text-on-qr-surface font-bold tabular-nums" data-design-text-token="mono-md">1</span>
+            <button type="button" aria-label="Tambah Oat Cappuccino" class="qty-btn w-[44px] h-[44px] rounded-full bg-on-qr-surface/5 text-on-qr-surface border border-on-qr-surface/15 inline-flex items-center justify-center" data-delta="1" data-price="22000" data-target="qty-1">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="flex items-start justify-between gap-md pb-md border-b border-on-qr-surface/10">
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-body font-semibold text-on-qr-surface" data-design-text-token="body">Es Kopi Susu</p>
+            <p class="font-caption text-caption text-on-qr-surface/70 mt-xs" data-design-text-token="caption">Catatan: Normal Sugar</p>
+            <p class="font-mono text-mono-sm text-on-qr-surface font-bold tabular-nums mt-xs" data-design-text-token="mono-sm">Rp 18.000</p>
+          </div>
+          <div class="flex items-center gap-xs shrink-0">
+            <button type="button" aria-label="Kurangi Es Kopi Susu" class="qty-btn w-[44px] h-[44px] rounded-full bg-on-qr-surface/5 text-on-qr-surface border border-on-qr-surface/15 inline-flex items-center justify-center" data-delta="-1" data-price="18000" data-target="qty-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span id="qty-2" class="w-8 text-center font-mono text-mono-md text-on-qr-surface font-bold tabular-nums" data-design-text-token="mono-md">1</span>
+            <button type="button" aria-label="Tambah Es Kopi Susu" class="qty-btn w-[44px] h-[44px] rounded-full bg-on-qr-surface/5 text-on-qr-surface border border-on-qr-surface/15 inline-flex items-center justify-center" data-delta="1" data-price="18000" data-target="qty-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Totals -->
+        <div class="flex flex-col gap-xs pt-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body text-on-qr-surface/70" data-design-text-token="body">Subtotal</span>
+            <span id="subtotal-val" class="font-mono text-mono-sm text-on-qr-surface tabular-nums" data-design-text-token="mono-sm">Rp 40.000</span>
+          </div>
+          <div id="unique-code-row" class="flex items-center justify-between">
+            <span class="font-body text-body text-on-qr-surface/70" data-design-text-token="body">Kode Unik QRIS</span>
+            <span class="font-mono text-mono-sm text-deep-forest font-bold tabular-nums" data-design-text-token="mono-sm">+Rp 127</span>
+          </div>
+          <div class="flex items-center justify-between pt-sm border-t border-on-qr-surface/10">
+            <span class="font-heading text-heading-3 text-on-qr-surface" data-design-text-token="heading-3">Total Bayar</span>
+            <span id="total-val" class="font-mono text-mono-lg text-deep-forest font-bold tabular-nums" data-design-text-token="mono-lg">Rp 40.127</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Selector -->
+      <section aria-label="Pilih metode pembayaran" class="flex flex-col gap-sm">
+        <h2 class="font-heading text-heading-3 text-text-primary" data-design-text-token="heading-3">Metode Pembayaran</h2>
+        <div class="grid grid-cols-1 gap-sm">
+          <button type="button" data-method="qris" aria-pressed="true" class="pay-option min-h-[52px] w-full rounded-lg bg-qr-surface text-on-qr-surface border-2 border-primary p-base flex items-center justify-between gap-md text-left">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-deep-forest text-[24px]" aria-hidden="true">qr_code_scanner</span>
+              <div>
+                <p class="font-heading text-heading-3 text-on-qr-surface" data-design-text-token="heading-3">QRIS Dinamis (Otomatis)</p>
+                <p class="font-caption text-caption text-on-qr-surface/70" data-design-text-token="caption">Verifikasi instan tanpa antre ke kasir</p>
+              </div>
+            </div>
+            <span class="w-6 h-6 rounded-full bg-deep-forest flex items-center justify-center shrink-0">
+              <span class="w-3 h-3 rounded-full bg-primary"></span>
+            </span>
+          </button>
+
+          <button type="button" data-method="tunai" aria-pressed="false" class="pay-option min-h-[52px] w-full rounded-lg bg-qr-surface text-on-qr-surface border border-on-qr-surface/15 p-base flex items-center justify-between gap-md text-left">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-on-qr-surface/70 text-[24px]" aria-hidden="true">payments</span>
+              <div>
+                <p class="font-heading text-heading-3 text-on-qr-surface" data-design-text-token="heading-3">Tunai / Bayar di Kasir</p>
+                <p class="font-caption text-caption text-on-qr-surface/70" data-design-text-token="caption">Tunjukkan pesanan ke kasir untuk konfirmasi</p>
+              </div>
+            </div>
+            <span class="w-6 h-6 rounded-full border-2 border-on-qr-surface/30 shrink-0"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Pure White QRIS Block (strictly #FFFFFF for scannability) -->
+      <section id="qris-block" aria-label="Kode QRIS Pembayaran" class="rounded-lg bg-qr-surface text-on-qr-surface border border-on-qr-surface/15 p-lg flex flex-col items-center gap-md">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-heading text-heading-3 text-on-qr-surface font-bold" data-design-text-token="heading-3">QRIS Muara Coffee</span>
+          <span class="px-md py-xs rounded-full bg-accent-yellow text-on-accent-yellow font-mono text-mono-xs tabular-nums font-bold" data-design-text-token="mono-xs">
+            Selesaikan dalam <span id="qris-timer">09:45</span>
+          </span>
+        </div>
+
+        <!-- Crisp Scannable QR Matrix SVG -->
+        <div class="p-md rounded-md border border-border-subtle/20 bg-qr-surface">
+          <svg width="176" height="176" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kode QRIS Muara Coffee">
+            <rect width="21" height="21" fill="#FFFFFF"></rect>
+            <!-- Top-left finder -->
+            <rect x="1" y="1" width="7" height="7" fill="#121714"></rect>
+            <rect x="2" y="2" width="5" height="5" fill="#FFFFFF"></rect>
+            <rect x="3" y="3" width="3" height="3" fill="#121714"></rect>
+            <!-- Top-right finder -->
+            <rect x="13" y="1" width="7" height="7" fill="#121714"></rect>
+            <rect x="14" y="2" width="5" height="5" fill="#FFFFFF"></rect>
+            <rect x="15" y="3" width="3" height="3" fill="#121714"></rect>
+            <!-- Bottom-left finder -->
+            <rect x="1" y="13" width="7" height="7" fill="#121714"></rect>
+            <rect x="2" y="14" width="5" height="5" fill="#FFFFFF"></rect>
+            <rect x="3" y="15" width="3" height="3" fill="#121714"></rect>
+            <!-- Data modules -->
+            <rect x="9" y="1" width="1" height="2" fill="#121714"></rect>
+            <rect x="11" y="2" width="1" height="3" fill="#121714"></rect>
+            <rect x="9" y="5" width="2" height="1" fill="#121714"></rect>
+            <rect x="1" y="9" width="2" height="1" fill="#121714"></rect>
+            <rect x="4" y="9" width="3" height="1" fill="#121714"></rect>
+            <rect x="8" y="9" width="2" height="2" fill="#121714"></rect>
+            <rect x="11" y="9" width="2" height="1" fill="#121714"></rect>
+            <rect x="14" y="9" width="3" height="1" fill="#121714"></rect>
+            <rect x="18" y="9" width="2" height="2" fill="#121714"></rect>
+            <rect x="2" y="11" width="2" height="1" fill="#121714"></rect>
+            <rect x="6" y="11" width="2" height="1" fill="#121714"></rect>
+            <rect x="10" y="12" width="2" height="2" fill="#121714"></rect>
+            <rect x="13" y="11" width="1" height="3" fill="#121714"></rect>
+            <rect x="16" y="12" width="2" height="2" fill="#121714"></rect>
+            <rect x="9" y="15" width="2" height="2" fill="#121714"></rect>
+            <rect x="12" y="15" width="3" height="1" fill="#121714"></rect>
+            <rect x="17" y="15" width="3" height="1" fill="#121714"></rect>
+            <rect x="10" y="18" width="2" height="2" fill="#121714"></rect>
+            <rect x="14" y="17" width="2" height="3" fill="#121714"></rect>
+            <rect x="18" y="18" width="2" height="2" fill="#121714"></rect>
+          </svg>
+        </div>
+
+        <div class="text-center">
+          <p class="font-caption text-caption text-on-qr-surface/70" data-design-text-token="caption">Nominal Transfer Tepat (termasuk kode unik)</p>
+          <p id="qris-amount" class="font-mono text-mono-lg text-on-qr-surface tabular-nums font-bold mt-xs" data-design-text-token="mono-lg">Rp 40.127</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 bg-qr-surface border-t border-on-qr-surface/10 px-base pt-md pb-[calc(16px+env(safe-area-inset-bottom))]">
+      <div class="max-w-[398px] mx-auto">
+        <button id="btn-confirm-order" data-component-id="button-white" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[52px] px-xl py-md rounded-full bg-deep-forest text-on-deep-forest font-button text-button hover:bg-bg-elevated active:scale-[0.98] transition-transform duration-state-change">
+          <span data-design-text-token="button">Konfirmasi Pesanan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var subtotal = 40000;
+      var uniqueCode = 127;
+      var method = 'qris';
+      var secondsLeft = 9 * 60 + 45;
+
+      function formatRp(n) {
+        return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function updateTotals() {
+        var total = method === 'qris' ? subtotal + uniqueCode : subtotal;
+        document.getElementById('subtotal-val').textContent = formatRp(subtotal);
+        document.getElementById('total-val').textContent = formatRp(total);
+        document.getElementById('qris-amount').textContent = formatRp(total);
+      }
+
+      document.querySelectorAll('.qty-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetEl = document.getElementById(btn.getAttribute('data-target'));
+          var delta = parseInt(btn.getAttribute('data-delta'), 10);
+          var price = parseInt(btn.getAttribute('data-price'), 10);
+          var current = parseInt(targetEl.textContent, 10);
+          var next = Math.max(1, current + delta);
+          if (next !== current) {
+            targetEl.textContent = String(next);
+            subtotal += (next - current) * price;
+            updateTotals();
+          }
+        });
+      });
+
+      document.querySelectorAll('.pay-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          method = btn.getAttribute('data-method');
+          document.querySelectorAll('.pay-option').forEach(function (opt) {
+            var active = opt === btn;
+            opt.setAttribute('aria-pressed', active ? 'true' : 'false');
+            opt.className = active
+              ? 'pay-option min-h-[52px] w-full rounded-lg bg-qr-surface text-on-qr-surface border-2 border-primary p-base flex items-center justify-between gap-md text-left'
+              : 'pay-option min-h-[52px] w-full rounded-lg bg-qr-surface text-on-qr-surface border border-on-qr-surface/15 p-base flex items-center justify-between gap-md text-left';
+            var dotWrap = opt.lastElementChild;
+            dotWrap.className = active
+              ? 'w-6 h-6 rounded-full bg-deep-forest flex items-center justify-center shrink-0'
+              : 'w-6 h-6 rounded-full border-2 border-on-qr-surface/30 shrink-0';
+            dotWrap.innerHTML = active ? '<span class="w-3 h-3 rounded-full bg-primary"></span>' : '';
+          });
+          document.getElementById('qris-block').hidden = method !== 'qris';
+          document.getElementById('unique-code-row').hidden = method !== 'qris';
+          updateTotals();
+        });
+      });
+
+      setInterval(function () {
+        if (secondsLeft > 0) {
+          secondsLeft -= 1;
+          var m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+          var s = String(secondsLeft % 60).padStart(2, '0');
+          var timerEl = document.getElementById('qris-timer');
+          if (timerEl) timerEl.textContent = m + ':' + s;
+        }
+      }, 1000);
+    })();
+  </script>
+
+
+</body></html>
